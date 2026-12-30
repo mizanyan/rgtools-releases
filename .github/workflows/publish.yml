@@ -54,7 +54,7 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             if ($draft -ne 'true') { Write-Output 'A release já está publicada e não será sobrescrita.'; exit 0 }
           } else {
-            gh release create $tag --verify-tag --draft --title "RagnaPartida Tools $($manifest.version)" --notes 'Baixe ragna-tools.zip, extraia sobre a mesma pasta da extensão substituindo os arquivos, recarregue a extensão no Brave e dê F5 no jogo. A extensão oferece o download em Principal → Atualizações. Nenhum programa separado é necessário.'
+            gh release create $tag --verify-tag --draft --title "RagnaPartida Tools $($manifest.version)" --notes 'Para navegadores de computador compatíveis com extensões Chrome/Chromium (Manifest V3), como Chrome, Edge, Brave, Opera e Vivaldi. Baixe ragna-tools.zip, extraia sobre a mesma pasta, recarregue a extensão no seu navegador e dê F5 no jogo. Nenhum programa separado é necessário.'
             if ($LASTEXITCODE -ne 0) { throw 'Não foi possível criar o rascunho da release' }
           }
           $assets = @($downloads) + @($sums)

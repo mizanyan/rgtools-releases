@@ -1,6 +1,8 @@
 # RagnaPartida Tools — downloads
 
-Este repositório distribui os pacotes de instalação e atualização do RagnaPartida Tools para Windows e Brave.
+Este repositório distribui os pacotes do RagnaPartida Tools para navegadores de computador compatíveis com extensões Chrome/Chromium (Manifest V3), como Chrome, Edge, Brave, Opera e Vivaldi. A extensão não é exclusiva do Brave.
+
+A validação realizada até aqui foi no Brave. Firefox e Safari exigem análise/adaptação e não estão incluídos como compatíveis com este pacote.
 
 ## Baixar
 
@@ -14,8 +16,8 @@ Abra a [última versão publicada](https://github.com/mizanyan/rgtools-releases/
 
 1. Na extensão, abra **Principal → Atualizações** e clique em **Baixar ZIP**. Se estiver numa versão antiga, baixe `ragna-tools.zip` na página de downloads acima.
 2. Pause as automações, exporte o diagnóstico que quiser guardar e faça uma cópia da pasta atual como backup.
-3. Extraia o ZIP sobre a mesma pasta carregada no Brave, substituindo os arquivos. O `manifest.json` deve permanecer na raiz dessa pasta.
-4. Recarregue a extensão em `brave://extensions` e aperte F5 nas abas do jogo.
+3. Extraia o ZIP sobre a mesma pasta carregada no seu navegador, substituindo os arquivos. O `manifest.json` deve permanecer na raiz dessa pasta.
+4. Recarregue a extensão na página de extensões do seu navegador e aperte F5 nas abas do jogo. Exemplos: `chrome://extensions`, `edge://extensions` e `brave://extensions`.
 
 Nenhum programa separado é necessário. A extensão oferece o download; o usuário faz a extração e a recarga. Não remova a extensão nem mude o caminho da instalação para atualizar.
 
