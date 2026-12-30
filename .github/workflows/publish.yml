@@ -1,0 +1,53 @@
+name: Publicar pacotes da release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validar e publicar os três arquivos
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -notmatch '^v\d+(\.\d+){0,3}$') { throw 'Tag inválida' }
+          $folder = Join-Path 'packages' $tag
+          $zip = Join-Path $folder 'ragna-tools.zip'
+          $updater = Join-Path $folder 'RagnaTools-Updater.exe'
+          $sums = Join-Path $folder 'SHA256SUMS'
+          foreach ($file in @($zip,$updater,$sums)) { if (-not (Test-Path -LiteralPath $file)) { throw "Arquivo ausente: $file" } }
+          $lines = Get-Content -LiteralPath $sums
+          foreach ($file in @($zip,$updater)) {
+            $name = Split-Path -Leaf $file
+            $expected = @($lines | Where-Object { $_ -match ('^([a-f0-9]{64})\s+\*?' + [regex]::Escape($name) + '$') })
+            if ($expected.Count -ne 1) { throw "Checksum ausente ou duplicado: $name" }
+            $hash = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($hash -ne ($expected[0] -split '\s+')[0]) { throw "Checksum divergente: $name" }
+          }
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $archive = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $zip))
+          try {
+            $entry = $archive.GetEntry('manifest.json')
+            if (-not $entry) { throw 'Manifest ausente na raiz do pacote' }
+            $reader = [System.IO.StreamReader]::new($entry.Open())
+            try { $manifest = $reader.ReadToEnd() | ConvertFrom-Json } finally { $reader.Dispose() }
+            if ('v' + $manifest.version -ne $tag) { throw 'Tag diferente da versão no pacote' }
+            if ($manifest.name -ne 'RagnaPartida Tools') { throw 'Nome de extensão inválido' }
+          } finally { $archive.Dispose() }
+          $draft = gh release view $tag --json isDraft --jq .isDraft 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            if ($draft -ne 'true') { throw 'A release já está publicada; não será sobrescrita' }
+          } else {
+            gh release create $tag --verify-tag --draft --title "RagnaPartida Tools $($manifest.version)" --notes 'Atualizador GitHub para Windows, verificador de versões na extensão e diagnóstico. Baixe os três arquivos de distribuição abaixo. Depois de atualizar, recarregue a extensão no Brave e dê F5 no jogo.'
+            if ($LASTEXITCODE -ne 0) { throw 'Não foi possível criar o rascunho da release' }
+          }
+          gh release upload $tag $zip $updater $sums --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao enviar os arquivos; release permanece em rascunho' }
+          gh release edit $tag --draft=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao publicar a release' }
