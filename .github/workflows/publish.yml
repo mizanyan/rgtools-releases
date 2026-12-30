@@ -2,8 +2,13 @@ name: Publicar pacotes da release
 on:
   push:
     tags: ['v*']
+    branches: ['main']
+    paths: ['packages/**', '.github/workflows/publish.yml']
 permissions:
   contents: write
+concurrency:
+  group: release-${{ github.repository }}
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: windows-latest
@@ -16,6 +21,9 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $tag = $env:GITHUB_REF_NAME
+          if ($env:GITHUB_REF_TYPE -ne 'tag') {
+            $tag = (Get-ChildItem packages -Directory | Where-Object { $_.Name -match '^v\d+(\.\d+){1,3}$' } | Sort-Object { [version]$_.Name.Substring(1) } -Descending | Select-Object -First 1).Name
+          }
           if ($tag -notmatch '^v\d+(\.\d+){0,3}$') { throw 'Tag inválida' }
           $folder = Join-Path 'packages' $tag
           $zip = Join-Path $folder 'ragna-tools.zip'
@@ -42,7 +50,7 @@ jobs:
           } finally { $archive.Dispose() }
           $draft = gh release view $tag --json isDraft --jq .isDraft 2>$null
           if ($LASTEXITCODE -eq 0) {
-            if ($draft -ne 'true') { throw 'A release já está publicada; não será sobrescrita' }
+            if ($draft -ne 'true') { Write-Output 'A release já está publicada e não será sobrescrita.'; exit 0 }
           } else {
             gh release create $tag --verify-tag --draft --title "RagnaPartida Tools $($manifest.version)" --notes 'Atualizador GitHub para Windows, verificador de versões na extensão e diagnóstico. Baixe os três arquivos de distribuição abaixo. Depois de atualizar, recarregue a extensão no Brave e dê F5 no jogo.'
             if ($LASTEXITCODE -ne 0) { throw 'Não foi possível criar o rascunho da release' }
