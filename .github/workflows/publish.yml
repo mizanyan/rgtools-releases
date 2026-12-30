@@ -14,7 +14,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Validar e publicar os três arquivos
+      - name: Validar e publicar o ZIP e checksum
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -29,9 +29,11 @@ jobs:
           $zip = Join-Path $folder 'ragna-tools.zip'
           $updater = Join-Path $folder 'RagnaTools-Updater.exe'
           $sums = Join-Path $folder 'SHA256SUMS'
-          foreach ($file in @($zip,$updater,$sums)) { if (-not (Test-Path -LiteralPath $file)) { throw "Arquivo ausente: $file" } }
+          foreach ($file in @($zip,$sums)) { if (-not (Test-Path -LiteralPath $file)) { throw "Arquivo ausente: $file" } }
+          $downloads = @($zip)
+          if (Test-Path -LiteralPath $updater) { $downloads += $updater }
           $lines = Get-Content -LiteralPath $sums
-          foreach ($file in @($zip,$updater)) {
+          foreach ($file in $downloads) {
             $name = Split-Path -Leaf $file
             $expected = @($lines | Where-Object { $_ -match ('^([a-f0-9]{64})\s+\*?' + [regex]::Escape($name) + '$') })
             if ($expected.Count -ne 1) { throw "Checksum ausente ou duplicado: $name" }
@@ -52,10 +54,11 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             if ($draft -ne 'true') { Write-Output 'A release já está publicada e não será sobrescrita.'; exit 0 }
           } else {
-            gh release create $tag --verify-tag --draft --title "RagnaPartida Tools $($manifest.version)" --notes 'Atualizador GitHub para Windows, verificador de versões na extensão e diagnóstico. Baixe os três arquivos de distribuição abaixo. Depois de atualizar, recarregue a extensão no Brave e dê F5 no jogo.'
+            gh release create $tag --verify-tag --draft --title "RagnaPartida Tools $($manifest.version)" --notes 'Baixe ragna-tools.zip, extraia sobre a mesma pasta da extensão substituindo os arquivos, recarregue a extensão no Brave e dê F5 no jogo. A extensão oferece o download em Principal → Atualizações. Nenhum programa separado é necessário.'
             if ($LASTEXITCODE -ne 0) { throw 'Não foi possível criar o rascunho da release' }
           }
-          gh release upload $tag $zip $updater $sums --clobber
+          $assets = @($downloads) + @($sums)
+          gh release upload $tag @assets --clobber
           if ($LASTEXITCODE -ne 0) { throw 'Falha ao enviar os arquivos; release permanece em rascunho' }
           gh release edit $tag --draft=false --latest
           if ($LASTEXITCODE -ne 0) { throw 'Falha ao publicar a release' }

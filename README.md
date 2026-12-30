@@ -7,19 +7,16 @@ Este repositório distribui os pacotes de instalação e atualização do RagnaP
 Abra a [última versão publicada](https://github.com/mizanyan/rgtools-releases/releases/latest).
 
 - `ragna-tools.zip`: arquivos da extensão para carregar por pasta.
-- `RagnaTools-Updater.exe`: atualizador portátil Windows.
-- `SHA256SUMS`: hashes SHA-256 dos dois arquivos.
+- `SHA256SUMS`: hash SHA-256 para conferir o ZIP.
+- Um executável legado pode acompanhar a versão de transição para compatibilidade com instalações 5.1.2. Ele não é necessário no fluxo atual.
 
 ## Atualizar
 
-1. Baixe e guarde `RagnaTools-Updater.exe` fora da pasta da extensão.
-2. Abra o programa e selecione a pasta já carregada no Brave, contendo `manifest.json`.
-3. Clique em verificar versão. Antes de atualizar, pause as automações e exporte o diagnóstico que quiser guardar.
-4. Confirme a atualização. O programa verifica o pacote, faz backup dos arquivos substituídos e atualiza a mesma pasta.
-5. Recarregue a extensão em `brave://extensions` e aperte F5 nas abas do jogo.
+1. Na extensão, abra **Principal → Atualizações** e clique em **Baixar ZIP**. Se estiver numa versão antiga, baixe `ragna-tools.zip` na página de downloads acima.
+2. Pause as automações, exporte o diagnóstico que quiser guardar e faça uma cópia da pasta atual como backup.
+3. Extraia o ZIP sobre a mesma pasta carregada no Brave, substituindo os arquivos. O `manifest.json` deve permanecer na raiz dessa pasta.
+4. Recarregue a extensão em `brave://extensions` e aperte F5 nas abas do jogo.
 
-Nas próximas versões, abra a mesma cópia do atualizador. Ele não instala serviço nem altera as configurações do navegador. Não remova a extensão para atualizar.
-
-O executável é portátil e ainda não possui assinatura Authenticode comercial. O Windows pode solicitar uma avaliação de confiança. Os backups ficam em `%LOCALAPPDATA%\RagnaToolsUpdater\Backups`.
+Nenhum programa separado é necessário. A extensão oferece o download; o usuário faz a extração e a recarga. Não remova a extensão nem mude o caminho da instalação para atualizar.
 
 Este repositório contém os pacotes de distribuição e a automação de publicação. O pacote da extensão inclui os arquivos JavaScript necessários à sua execução. O ambiente de desenvolvimento e os registros de diagnóstico não fazem parte do pacote.
