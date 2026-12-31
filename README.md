@@ -20,6 +20,8 @@ Na 5.1.6, o menu Principal também oferece **Exportar / importar configurações
 
 Na 5.1.7, um botão **Chamar clone** que continuar disponível pode receber outra tentativa na próxima checagem geral (normalmente cerca de 5 s), sem a espera adicional de 30 s. A correção usa o ciclo existente, revalida os botões antes de clicar e não acrescenta buscas periódicas. Se a ação falhar repetidamente, haverá mais tentativas de clique; isso não garante a aceitação pelo jogo.
 
+Na 5.1.8, **Cura e Buffs** usam uma única calibração em Prontera. As calibrações antigas de Prontera são reaproveitadas. Quando o jogo confirma buffs durante a cura, a extensão atualiza o prazo de renovação e evita outra ida só para buscar os mesmos buffs. Os NPCs da Sala VIP continuam separados.
+
 1. Na extensão, abra **Principal → Atualizações** e clique em **Baixar ZIP**. Se estiver numa versão antiga, baixe `ragna-tools.zip` na página de downloads acima.
 2. Pause as automações, exporte o diagnóstico que quiser guardar e faça uma cópia da pasta atual como backup.
 3. Extraia o ZIP sobre a mesma pasta carregada no seu navegador, substituindo os arquivos. O `manifest.json` deve permanecer na raiz dessa pasta.
