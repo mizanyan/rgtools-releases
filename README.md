@@ -16,6 +16,8 @@ Abra a [última versão publicada](https://github.com/mizanyan/rgtools-releases/
 
 A partir da 5.1.5, a extensão verifica novas versões ao iniciar e a cada seis horas. O selo **NOVA** no ícone e um aviso no menu Principal indicam uma atualização disponível, com atalho para baixar o ZIP. Se a consulta falhar, o último aviso conhecido é mantido.
 
+Na 5.1.6, o menu Principal também oferece **Exportar / importar configurações** (opções, personagens, teclas e calibrações) e uma previsão da **Próxima ação**. A importação permite revisar os valores e mantém as automações pausadas após aplicar. O JSON de configurações contém os nomes configurados; diagnóstico, contadores e ações em andamento não são incluídos.
+
 1. Na extensão, abra **Principal → Atualizações** e clique em **Baixar ZIP**. Se estiver numa versão antiga, baixe `ragna-tools.zip` na página de downloads acima.
 2. Pause as automações, exporte o diagnóstico que quiser guardar e faça uma cópia da pasta atual como backup.
 3. Extraia o ZIP sobre a mesma pasta carregada no seu navegador, substituindo os arquivos. O `manifest.json` deve permanecer na raiz dessa pasta.
