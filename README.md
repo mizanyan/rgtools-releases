@@ -18,6 +18,8 @@ A partir da 5.1.5, a extensão verifica novas versões ao iniciar e a cada seis 
 
 Na 5.1.6, o menu Principal também oferece **Exportar / importar configurações** (opções, personagens, teclas e calibrações) e uma previsão da **Próxima ação**. A importação permite revisar os valores e mantém as automações pausadas após aplicar. O JSON de configurações contém os nomes configurados; diagnóstico, contadores e ações em andamento não são incluídos.
 
+Na 5.1.7, um botão **Chamar clone** que continuar disponível pode receber outra tentativa na próxima checagem geral (normalmente cerca de 5 s), sem a espera adicional de 30 s. A correção usa o ciclo existente, revalida os botões antes de clicar e não acrescenta buscas periódicas. Se a ação falhar repetidamente, haverá mais tentativas de clique; isso não garante a aceitação pelo jogo.
+
 1. Na extensão, abra **Principal → Atualizações** e clique em **Baixar ZIP**. Se estiver numa versão antiga, baixe `ragna-tools.zip` na página de downloads acima.
 2. Pause as automações, exporte o diagnóstico que quiser guardar e faça uma cópia da pasta atual como backup.
 3. Extraia o ZIP sobre a mesma pasta carregada no seu navegador, substituindo os arquivos. O `manifest.json` deve permanecer na raiz dessa pasta.
